@@ -1,0 +1,312 @@
+{
+  "name": "Support email triage",
+  "active": false,
+  "nodes": [
+    {
+      "name": "1 Gmail Trigger",
+      "id": "caa7c1cb-2ade-4a42-81b2-a9e7d9b0a442",
+      "parameters": {},
+      "position": [
+        -48,
+        240
+      ],
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4
+    },
+    {
+      "name": "2 Filter: Real Customer",
+      "id": "9e263b7e-6f64-4b61-a581-56ec10e33c5f",
+      "parameters": {},
+      "position": [
+        480,
+        240
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "name": "3 AI Agent",
+      "id": "71638fbc-123d-47c4-8363-fd4ec06f9884",
+      "parameters": {},
+      "position": [
+        960,
+        224
+      ],
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1
+    },
+    {
+      "name": "4 Switch",
+      "id": "d6b8ac1f-ae32-48f6-b37e-c3e31808f2a3",
+      "parameters": {},
+      "position": [
+        1648,
+        176
+      ],
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4
+    },
+    {
+      "name": "5 Wait",
+      "id": "b5436b54-e37c-4282-9cf8-e86c56e69ceb",
+      "parameters": {},
+      "position": [
+        1952,
+        224
+      ],
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1
+    },
+    {
+      "name": "6 OpenRouter Chat Model",
+      "id": "ad2af551-0368-4b72-9052-09c656c99b2f",
+      "parameters": {},
+      "position": [
+        960,
+        384
+      ],
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1
+    },
+    {
+      "name": "7 Structured Output Parser",
+      "id": "6d194356-fd47-4da6-b1b7-07e5426318af",
+      "parameters": {},
+      "position": [
+        1104,
+        384
+      ],
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3
+    },
+    {
+      "name": "8 Gmail draft for tutor",
+      "id": "e7c6d96a-3c3f-4e41-99e2-0f83973092ad",
+      "parameters": {},
+      "position": [
+        2624,
+        32
+      ],
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2
+    },
+    {
+      "name": "9 AI-generated reply",
+      "id": "e5dcc6df-e987-478d-9e37-72fa35b2d352",
+      "parameters": {},
+      "position": [
+        2416,
+        224
+      ],
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2
+    },
+    {
+      "name": "10 Apply Gmail label Low Priority",
+      "id": "4d0b3c7b-63d3-48ea-8d8b-b4d5f488c27c",
+      "parameters": {},
+      "position": [
+        2176,
+        416
+      ],
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2
+    },
+    {
+      "name": "11 Telegram alert",
+      "id": "a23ef11a-8bf0-48be-abc1-16a1f6c6f334",
+      "parameters": {},
+      "position": [
+        2416,
+        32
+      ],
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2
+    },
+    {
+      "name": "12 If human is required",
+      "id": "8d20f227-971a-4f6e-b2b2-dd42968cd9c3",
+      "parameters": {},
+      "position": [
+        2176,
+        224
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "name": "13 Log File",
+      "id": "c3ed8cd0-f3a0-42e8-a21c-27737aa6258d",
+      "parameters": {},
+      "position": [
+        1648,
+        944
+      ],
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7
+    },
+    {
+      "name": "14 Apply Gmail label \"undefined\"",
+      "id": "a069c433-5e51-40ea-9b12-a8832874fd50",
+      "parameters": {},
+      "position": [
+        2176,
+        640
+      ],
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2
+    }
+  ],
+  "connections": {
+    "1 Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "2 Filter: Real Customer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2 Filter: Real Customer": {
+      "main": [
+        [
+          {
+            "node": "3 AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3 AI Agent": {
+      "main": [
+        [
+          {
+            "node": "13 Log File",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "4 Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4 Switch": {
+      "main": [
+        [
+          {
+            "node": "11 Telegram alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "11 Telegram alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "5 Wait",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "10 Apply Gmail label Low Priority",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "14 Apply Gmail label \"undefined\"",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5 Wait": {
+      "main": [
+        [
+          {
+            "node": "12 If human is required",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6 OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "3 AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "7 Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "3 AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "8 Gmail draft for tutor": {
+      "main": [
+        []
+      ]
+    },
+    "11 Telegram alert": {
+      "main": [
+        [
+          {
+            "node": "8 Gmail draft for tutor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "12 If human is required": {
+      "main": [
+        [
+          {
+            "node": "11 Telegram alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "9 AI-generated reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "13 Log File": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "settings": {}
+}

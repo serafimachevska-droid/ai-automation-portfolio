@@ -1,0 +1,108 @@
+{
+  "name": "Lead scoring",
+  "active": false,
+  "nodes": [
+    {
+      "name": "1 Google Sheets Trigger",
+      "id": "369af8e2-693e-41ff-9a9d-c5d63448bf66",
+      "parameters": {},
+      "position": [
+        272,
+        -240
+      ],
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1
+    },
+    {
+      "name": "2 AI Agent",
+      "id": "f0037345-758f-4997-8b60-3b33c46aadb9",
+      "parameters": {},
+      "position": [
+        560,
+        -240
+      ],
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1
+    },
+    {
+      "name": "3 Structured Output Parser",
+      "id": "f86f74c9-45f2-4c3d-b5ec-e2683f6d61e3",
+      "parameters": {},
+      "position": [
+        736,
+        -32
+      ],
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3
+    },
+    {
+      "name": "4 OpenRouter Chat Model",
+      "id": "d0b6d6b0-def5-4914-8d73-026a96dab1b0",
+      "parameters": {},
+      "position": [
+        416,
+        -32
+      ],
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1
+    },
+    {
+      "name": "5 Update row in sheet",
+      "id": "9d427d2f-3f0a-4685-8446-d2df4ead6ff7",
+      "parameters": {},
+      "position": [
+        928,
+        -240
+      ],
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7
+    }
+  ],
+  "connections": {
+    "1 Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "2 AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3 Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "2 AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4 OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "2 AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2 AI Agent": {
+      "main": [
+        [
+          {
+            "node": "5 Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {}
+}
